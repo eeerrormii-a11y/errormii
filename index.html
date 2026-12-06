@@ -144,11 +144,12 @@ h3{margin:0 0 .5rem;font-size:1.35rem;line-height:1.25}
 .work-tag{align-self:start;font-size:.8rem;color:var(--red);border:1px solid var(--red);border-radius:999px;padding:.1rem .7rem}
 .work-meta{margin:0;color:var(--muted);font-size:.9rem}
 .work-body p{margin:0;color:#d8d8d4;font-size:.97rem}
+.performance-meta{display:grid;gap:.15rem;padding-top:.25rem;color:var(--muted);font-size:.8rem;overflow-wrap:anywhere}
 .performance-read-more{align-self:flex-start;color:var(--muted);font-size:.9rem;line-height:1.6;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.2em;transition:color .2s,text-decoration-color .2s}
 .performance-read-more svg{display:inline-block;vertical-align:-.1em;margin-left:.25em}
 .performance-read-more:hover,.performance-read-more:focus-visible{color:var(--paper);text-decoration-color:currentColor}
 .performance-read-more:focus-visible{outline:2px solid var(--red);outline-offset:4px}
-.give-take-description{display:grid;gap:1rem;margin-top:.5rem}
+.give-take-description{display:grid;gap:1rem}
 .give-take-description p{line-height:1.7}
 .work-follow{margin-top:.5rem!important;padding-top:.75rem;border-top:1px solid var(--line)}
 .work-follow strong{color:#fff}
@@ -265,6 +266,7 @@ h3{margin:0 0 .5rem;font-size:1.35rem;line-height:1.25}
 /* ---------- RESPONSIVE ---------- */
 @media (max-width:900px){
   :root{--head:92px;--logo:72px}
+  .artist-bio-photo{height:auto;object-fit:contain;object-position:center top}
   .principles-grid{grid-template-columns:1fr}
   .principle,.principle:nth-child(odd){border-right:0;border-bottom:1px solid var(--line)}
   .principle:last-child{border-bottom:0}
@@ -400,7 +402,7 @@ h3{margin:0 0 .5rem;font-size:1.35rem;line-height:1.25}
       <div class="work-group" id="projects" data-category="projects">
         <h3 class="group-title" data-i18n="group.projects">Projects</h3>
         <div class="works-grid">
-          <article class="work-card wide is-clickable" id="atlasCard" data-modal-img="images/Not_your_tree2.JPG" data-year-label="Started" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open Not Your Tree — Atlas in a larger view">
+          <article class="work-card wide is-clickable" id="atlasCard" data-modal-img="images/Not_your_tree2.JPG" data-year-label="Started" data-year-label-key="modal.yearLabel.started" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open Not Your Tree — Atlas in a larger view">
             <div class="work-thumb"><img src="images/not_your_tree.JPG" alt="Not Your Tree — Atlas" loading="lazy"></div>
             <div class="work-body">
               <span class="work-tag" data-i18n="filter.projects">Projects</span>
@@ -439,7 +441,7 @@ h3{margin:0 0 .5rem;font-size:1.35rem;line-height:1.25}
         </div>
 
         <div class="works-grid projects-after-atlas">
-          <article class="work-card wide is-clickable" id="tourismCard" data-year-label="Ongoing" data-year="2025 – present" data-gallery='["images/turism%20art1.JPG","images/turism%20art2.JPG","images/turism%20art3.JPG","images/turism%20art4.jpg","images/turism%20art5.png"]' role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open Tourism Art gallery">
+          <article class="work-card wide is-clickable" id="tourismCard" data-year-label="Ongoing" data-year-label-key="modal.yearLabel.ongoing" data-year="2025 – present" data-year-key="tourismYear" data-gallery='["images/turism%20art1.JPG","images/turism%20art2.JPG","images/turism%20art3.JPG","images/turism%20art4.jpg","images/turism%20art5.png"]' role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open Tourism Art gallery">
             <div class="work-thumb"><img src="images/turism%20art1.JPG" alt="Tourism Art — image 1 of 5" loading="lazy"></div>
             <div class="work-body">
               <span class="work-tag" data-i18n="filter.projects">Projects</span>
@@ -494,77 +496,84 @@ h3{margin:0 0 .5rem;font-size:1.35rem;line-height:1.25}
       <div class="work-group" id="performances" data-category="performance">
         <h3 class="group-title" data-i18n="group.performances">Performances</h3>
         <div class="works-grid">
-          <article class="work-card wide is-clickable" data-gallery='["images/rice-performance..png","images/rice_performance_2.png","images/rice_performance_3.JPG"]' role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open 米 (Rice Performance) image gallery">
-            <div class="work-thumb"><img src="images/rice-performance..png" alt="米 (Rice Performance) at the 21st Open Performance Art Festival, Shanghai — image 1 of 3" loading="lazy"></div>
+          <article class="work-card wide is-clickable" data-gallery='["images/rice-performance..png","images/rice_performance_2.png","images/rice_performance_3.JPG"]' role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open 米 image gallery">
+            <div class="work-thumb"><img src="images/rice-performance..png" alt="米 at the 21st Open Performance Art Festival, Shanghai — image 1 of 3" loading="lazy"></div>
             <div class="work-body">
-              <span class="work-tag" data-i18n="filter.performance">Performance</span>
-              <h3 data-i18n="riceTitle">米 (Rice Performance)</h3>
-              <p class="work-meta" data-i18n="riceMeta">21st Open Performance Art Festival · Shanghai · 2025.10.27 · Curator: Chen Jin</p>
+              <h3>米</h3>
               <p data-i18n="riceIntro">The performance is an improvisational response to the relative value of time, explored through the perspectives of two artists.</p>
               <p data-i18n="riceP1">Anikó sits at a table, attempting to untangle a ball of thread and wrap it around her hand. The gesture of winding represents cyclicality, a restitution for errors, and simultaneously serves as a rational, measurable element within the performance. In the context of the auction hammer, this act takes on an administrative quality, evoking associations with legal and institutional structures. The static posture emphasizes the significance of these subtle gestures, while incorporating the feminine principle—traditional female practices (such as embroidery) and the experience of inner, subjective time.</p>
               <p data-i18n="riceP2">In contrast, Rokko’s presence in the space is dynamic. First, he activates a video loop that runs throughout the performance, showcasing an earlier collaborative work. He then spreads a white canvas over the black floor, places a clock upon it, and starts it. The simultaneous initiation of the clock and Rokkó’s movements creates a shared temporal field—the action itself defines time.</p>
               <p data-i18n="riceP3">The next element Rokko introduces is a measuring tape pulled from his mouth. With this gesture, he incorporates both the surrounding environment and the physical architecture of the body, spanning its external and internal aspects. His movements convey that time is not absolute but relative, defined strictly through action and measurement. Historical, social, and technical structures—symbolized by the measuring tools—determine how time and space are perceived and administered.</p>
               <p data-i18n="riceP4">As a final visible gesture, Rokko draws a curtain, leaving the clock outside while the sound remains within. Separating visual information (the clock) from audible information (the ticking) signals a division between visible and perceptible time. Ultimately, he removes the sound-producing element from the space behind the curtain. The black clothing and minimalist environment suppress personal traits, thereby foregrounding the bodily movements and the objects used. These actions render the measurable, relative dimension of time visible.</p>
               <p data-i18n="riceP5">The hammer strikes executed by Anikó—performed after each unit of unwound thread—serve as an auditory reinforcement of the material and quantifiable dimension of time.</p>
-              <span class="work-year">2025</span>
               <span class="open-hint" aria-hidden="true" data-i18n="clickLarger">Click to view larger</span>
+              <footer class="performance-meta">
+                <time datetime="2025">2025</time>
+                <span data-i18n="riceMeta">21st Open Performance Art Festival · Shanghai · 2025.10.27 · Curator: Chen Jin</span>
+              </footer>
             </div>
           </article>
 
           <article class="work-card wide give-take-card is-clickable" data-gallery='["images/GIVE-TAKE_chair.JPG","images/give_take_2.JPG","images/give_take_3.JPG","images/give_take_4.JPG"]' role="group" tabindex="0" aria-keyshortcuts="Enter Space" aria-haspopup="dialog" data-i18n-aria-label="giveTakeCardLabel" aria-label="Give &amp; Take performance — press Enter or Space to open image gallery">
             <div class="work-thumb"><img src="images/GIVE-TAKE_chair.JPG" alt="Signed wooden piece held in a hand during the Give &amp; Take performance" loading="lazy"></div>
             <div class="work-body">
-              <span class="work-tag" data-i18n="filter.performance">Performance</span>
-              <h3 data-i18n="giveTakeTitle">GIVE &amp; TAKE</h3>
-              <p class="work-meta" data-i18n="giveTakeMeta">TAI Gallery, Shanghai · The 8th Cement Park Live Art Festival · December 23, 2025 · approx. 33 min</p>
+              <h3>GIVE &amp; TAKE</h3>
               <div class="give-take-description">
-                <p data-i18n="giveTakeP1">The central element of our performance—two 19th-century, Ming-style Chinese hardwood chairs from the Qing dynasty—carries dense layers of meaning. According to its original function as seating for officials, mandarins, and scholars (nanguanmaoyi, or "southern official's hat chair"), it legitimized the rigid order, hierarchical discipline, and intellectual authority of Confucian society. For us, this chair is a historical relic whose sacrifice constitutes a conscious, boundary-crossing gesture.</p>
-                <p data-i18n="giveTakeP2">Our black-and-white attire, along with the two varieties of rice (black and white) scattered across the space and subsequently onto the surface of the dark wooden table, evokes classical Eastern dualism (yin and yang), as well as the duality of sustenance and economic value. The sea of rice covering the table transforms into an experimental field, where the Sisyphean movements of sorting rice embody the impossible ethical imperative of care, restoration, and creating order within a disintegrating system.</p>
-                <p data-i18n="giveTakeP3">The two bodies seated on either side of the composition are isolated. One of our faces is covered by a stark industrial gas mask—acting as a biopolitical necessity for survival in a poisoned, dystopian environment—while the other's head is wrapped in a long mesh of black cotton yarn, becoming a physical sculpture of communicative incapacity, mental confinement, and fragmented identity. Swinging solitarily at head height between us, a fragile glass globe forms the gravitational center of the space. While the globe oscillates as a metaphor for the planet's vulnerability, Rokko uses an electric engraver to etch the word "ERROR" onto its surface. This error is not a fixable software glitch, but the irreversible, material condition of existence in the Anthropocene era.</p>
-                <p data-i18n="giveTakeP4">Black handsaws tied to our legs with red rope—bearing the inscriptions "Give" and "Take" on their blades—raise the ambiguity of social interactions, economic exchange, and exploitation. Because the tools are fastened to our legs, movement itself becomes a destructive potential: our mere existence is inherently an intervention into the surrounding structures.</p>
-                <p data-i18n="giveTakeP5">The defining turning point of the performance—recorded by the present, documenting, and participating viewers in the space—is when the audience itself saws the chairs apart. In this collaboration, the viewer gives (Give) their strength and cooperation while taking (Take) the physical integrity of the object, receiving a spiritual-aesthetic experience in return. The spectator thus becomes a complicit sculptor, sawing away with their own hands the cultural and political foundation upon which society—and we ourselves—sit.</p>
-                <p data-i18n="giveTakeP6">Here we capture the deepest ontological paradox of the action, destructive genesis: the performance reaches fulfillment not in the preservation of the object, but in its cessation and sacrifice. For a living contemporary artwork to be born, the antique chair representing a closed past must be reduced to raw material, to sawdust. Following the "death" of the object, the pieces collected by the audience and signed by us become relics. This gesture is the privatization of responsibility, in which the viewer takes home a physical splinter of collective collapse as a permanent memento of the system's fragility.</p>
-                <p data-i18n="giveTakeP7">The conclusion of the performance is a slow return from complete isolation, which reinterprets the entire process of destruction through an unexpected turn. After removing the gas mask, the constricting yarn, and the swimming cap, our faces are revealed; then, in a silent gesture, we each remove a small vial filled with water from our mouths. This act condenses the metaphysics of hope and survival: we have preserved water—the purest, most precious substance of life—within our own bodies, in our muteness, at the cost of great physical endurance even amid chaos and destruction. When we place the vials before us on the table, amidst the ruins and scattered rice, the possibility of a new beginning emerges at the site of devastation. Our final, quiet withdrawal to the starting point seals the dignity of individual accountability and the ethos of silent survival.</p>
+                <p data-i18n="giveTakeP1">The material centerpiece of our performance—a 19th-century Qing dynasty, Ming-style antique Chinese hardwood armchair—carries a dense semantic field. In its original function as a seat for officials, mandarins, and scholars (nanguanmaoyi), it legitimized the rigid order of Confucian structure, hierarchical discipline, and intellectual authority. For us, the chair is a historical relic whose sacrifice constitutes a radical gesture.</p>
+                <p data-i18n="giveTakeP2">Our black-and-white attire and the two types of rice (black and white) scattered across the space and subsequently across the surface of the dark wooden table evoke classical Eastern dualism (yin and yang), as well as the duality between sustenance and economic value. The microscopic sea of rice covering the tabletop transforms into a kind of experimental field, where the Sisyphean gestures of sorting rice embody the impossible ethical imperative of care, restoration, and imposing order within a disintegrating system.</p>
+                <p data-i18n="giveTakeP3">The bodies seated on either side of the composition are isolated. One of our faces is obscured by a stark, industrial gas mask—serving as a biopolitical imperative for survival in a poisoned, dystopian environment—while the other’s head is wrapped in a long web of black cotton yarn, becoming a physical sculpture of the inability to communicate, mental confinement, and the fragmentation of identity. Suspended at head height between us, a solitary, fragile glass globe forms the gravitational center of the composition. As the globe swings as a metaphor for the planet’s vulnerability, Rokkó uses an electric engraver to etch the word “ERROR” onto its surface. This “error” is not a fixable software bug, but the irreversible, material condition of existence in the Anthropocene.</p>
+                <p data-i18n="giveTakeP4">The black handsaws tethered to our legs with red rope—bearing the prominent inscriptions “Give” and “Take” on their blades—raise the ambiguity of social interactions, economic exchange, and exploitation. Because the tools are not held in our hands but chained to our limbs, movement itself becomes a destructive potential: our mere existence is inherently an intervention into the surrounding structures.</p>
+                <p data-i18n="giveTakeP5">The critical turning point of our performance—also captured by the presence of spectators entering the space to document and act—is that the chairs are cut apart by the audience itself. In this “barter,” the viewer gives (Give) their strength and participation while taking (Take) the physical integrity of the object, receiving an intellectual-aesthetic experience in return. The spectator thus becomes a complicit sculptor, sawing through the very cultural and political foundation upon which society—and we ourselves—sit.</p>
+                <p data-i18n="giveTakeP6">It is here that we grasp the performance’s deepest ontological paradox, a destructive genesis: the artwork reaches its fulfillment not in the preservation of the object, but in its cessation and sacrifice. For a “living” contemporary work to be born, the antique chair representing a closed past must be degraded into raw material, into sawdust. Following the “death” of the chair, the pieces collected and signed by the audience become relics: this gesture represents the privatization of responsibility, in which the viewer takes home a physical shard of collective collapse as a permanent memento of the system’s fragility.</p>
+                <p data-i18n="giveTakeP7">The conclusion of our performance is a slow return from total isolation, reinterpreting the entire process of destruction through an unexpected, cathartic turn. After removing the gas mask, the suffocating yarn, and the swim cap, our faces are revealed, and with a silent gesture, we each retrieve a tiny vial filled with water from our mouths. This act encapsulates the metaphysics of hope and survival: we preserved water—life’s most precious, pure substance—within our own bodies, in our silence, at the cost of great physical endurance even amid chaos and ruin. When we place the vials on the table before us among the debris and scattered rice, the possibility of a new beginning emerges on the site of destruction. Our final, silent retreat to our starting point seals the dignity of taking individual responsibility and the ethos of quiet survival.</p>
               </div>
-              <span class="work-year">2025</span>
               <span class="open-hint" aria-hidden="true" data-i18n="clickLarger">Click to view larger</span>
+              <footer class="performance-meta">
+                <time datetime="2025">2025</time>
+                <span data-i18n="giveTakeMeta">TAI Gallery, Shanghai · The 8th Cement Park Live Art Festival · December 23, 2025 · approx. 33 min</span>
+              </footer>
             </div>
           </article>
 
-          <article class="work-card wide is-clickable" data-gallery='["images/trace.png","images/Trace_varanasi_2.jpg","images/Trace_varanasi_3.JPG"]' role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open 2025 | Trace image gallery">
-            <div class="work-thumb"><img src="images/trace.png" alt="2025 | Trace — performance still" loading="lazy"></div>
+          <article class="work-card wide is-clickable" data-gallery='["images/trace.png","images/Trace_varanasi_2.jpg","images/Trace_varanasi_3.JPG"]' role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open Trace image gallery">
+            <div class="work-thumb"><img src="images/trace.png" alt="Trace — performance still" loading="lazy"></div>
             <div class="work-body">
-              <span class="work-tag" data-i18n="filter.performance">Performance</span>
-              <h3 data-i18n="traceTitle">2025 | Trace</h3>
-              <p class="work-meta" data-i18n="traceMeta">DERA ART Community · Varanasi</p>
+              <h3>Trace</h3>
               <p data-i18n="traceP1">The performance Trace, set within the crumbling walls of the DERA ART Community in Varanasi, is a material manifestation of human presence and memory. The artistic action begins with a spatial ritual: Anikó Mazán and Rokko Juhász enter two separate, dilapidated rooms, bridging the boundaries of former walls and private domestic units. This entry defines the spatiotemporal framework of the performance.</p>
               <p data-i18n="traceP2">Upon arriving in the shared space, the artists switch on their headlamps; their cold light amidst the darkening ruins provides a focal point of rationality and pure attention. This is followed by simultaneous actions: Anikó removes her shoes and begins to unroll thirty meters of tulle, establishing a direct connection with the ruined ground through her barefoot stride. Concurrently, Rokko places a massive iron nail in his mouth and begins to wind a long white thread onto it, while tracing the sign of infinity (lemniscate) in the air with his hands. This internal compression (the formation of the thread-heart in the mouth) and external expansion (the unfolding of the tulle) generate the fundamental tension of the performance.</p>
               <span class="open-hint" aria-hidden="true" data-i18n="clickLarger">Click to view larger</span>
+              <footer class="performance-meta">
+                <time datetime="2026">2026</time>
+                <span data-i18n="traceMeta">DERA ART Community · Varanasi</span>
+              </footer>
             </div>
           </article>
 
-          <article class="work-card wide is-clickable" data-gallery='["images/days-of-war.jpg","images/days_of_war_2.jpg","images/days_of_war_3.jpg","images/day_of_war_4.jpg"]' role="group" tabindex="0" aria-haspopup="dialog" aria-label="Open 2026 | Days of War (3-in-1 Performance) image gallery">
-            <div class="work-thumb"><img src="images/days-of-war.jpg" alt="2026 | Days of War — 3-in-1 performance, image 1 of 4" loading="lazy"></div>
+          <article class="work-card wide is-clickable" data-gallery='["images/days-of-war.jpg","images/days_of_war_2.jpg","images/days_of_war_3.jpg","images/day_of_war_4.jpg"]' role="group" tabindex="0" aria-haspopup="dialog" aria-label="Open Days of the War image gallery">
+            <div class="work-thumb"><img src="images/days-of-war.jpg" alt="Days of the War — 3-in-1 performance, image 1 of 4" loading="lazy"></div>
             <div class="work-body">
-              <span class="work-tag" data-i18n="filter.performance">Performance</span>
-              <h3 data-i18n="daysTitle">2026 | Days of War (3-in-1 Performance)</h3>
-              <p class="work-meta" data-i18n="daysMeta">Fuzhou, China · Abandoned industrial site</p>
-              <p data-i18n="daysP1">This performance examines the unprocessable trauma of war through two parallel yet intertwined narratives. Anikó Mazán acts as the “Chronicler”: in a ritual practice spanning four years, she daily documents the time elapsed since the war began. Dressed in pyjamas and a gas mask, she marks the number 3987 amidst shattered ink bottles, symbolizing the fragility of existence and the horror of statistics.</p>
+              <h3>Days of the War</h3>
+              <p data-i18n="daysP1">This performance examines the unprocessable trauma of war through two parallel yet intertwined narratives. Anikó Mazán acts as the “Chronicler”: in a ritual practice spanning four years, she daily documents the time elapsed since the war began. Dressed in pyjamas and a gas mask, she marks the number 1398 amidst shattered ink bottles, symbolizing the fragility of existence and the horror of statistics.</p>
               <p data-i18n="daysP2">Rokko Juhász acts as the “Reactor”: dressed in a suit, he initially mimics conflict with aggressive gestures (shooting rubber bands), then becomes a carrier of destruction by binding industrial debris found on-site to his legs. Under the accumulating physical burden, he eventually becomes immobilized.</p>
               <p data-i18n="daysP3">The fusion of these two actions gives birth to a tertiary meaning: war as collective paralysis. When abstract time-keeping (numbers) meets physical crippling (weight), the process culminates in a shared, silent freeze. The empty vial pulled from the mouth serves as a metaphor for unspeakable trauma and ultimate emptiness.</p>
               <a class="performance-read-more" href="https://mp.weixin.qq.com/s/AExwar0b2SwNSfz2LSyn1A" target="_blank" rel="noopener noreferrer"><span data-i18n="daysReadMore">Read more about the performance and the festival here</span> <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M21 3 10 14M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/></svg></a>
               <span class="open-hint" aria-hidden="true" data-i18n="clickLarger">Click to view larger</span>
+              <footer class="performance-meta">
+                <time datetime="2025">2025</time>
+                <span data-i18n="daysMeta">Fuzhou, China · Abandoned industrial site</span>
+              </footer>
             </div>
           </article>
 
           <article class="work-card wide is-clickable" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open Kala-Sutra in a larger view">
             <div class="work-thumb"><img src="images/Kala_sutra.jpeg" alt="Kala-Sutra — performance with a 40-meter rope and white shirts" loading="lazy"></div>
             <div class="work-body">
-              <span class="work-tag" data-i18n="filter.performance">Performance</span>
-              <h3 data-i18n="kalaTitle">Kala-Sutra</h3>
+              <h3>Kala-Sutra</h3>
               <p data-i18n="kalaBody">The performance explores the social body at the threshold of subjective time and material decay. The 40-meter tensioned axis between the 30-year-old female and the 62-year-old male agent serves as a physical manifestation of generational transfer; the shared rope loop secured at their waists visualizes ontological interdependence. With ritualistic slowness, the participants strip off 10 white shirts each, suspending them onto the rope stretched between the two poles. Following the slow, horizontal transfer of the garments, the artists don each other’s discarded shirts, performing a radical gesture of somatic empathy and identity exchange: the physical appropriation of the “other’s” experiential skin. The layers of turmeric-impregnated plaster on their trousers disintegrate through the continuous erosion of time, rendering the body a vessel for impermanence and inheritance.</p>
-              <span class="work-year">2025</span>
               <span class="open-hint" aria-hidden="true" data-i18n="clickLarger">Click to view larger</span>
+              <footer class="performance-meta">
+                <time datetime="2026">2026</time>
+              </footer>
             </div>
           </article>
         </div>
@@ -891,7 +900,15 @@ const NODES = [
       if (loaded || swapped) return; swapped = true;
       map.removeLayer(street); backup.addTo(map);
     });
-    if (withSwitcher) L.control.layers({ 'Map': street, 'Satellite': sat }, null, { position: 'topleft' }).addTo(map);
+    if (withSwitcher) {                                   /* layer names follow the selected language */
+      let layers = null;
+      const addLayers = () => {
+        if (layers) layers.remove();
+        layers = L.control.layers({ [t('map.layer.street') || 'Map']: street, [t('map.layer.satellite') || 'Satellite']: sat }, null, { position: 'topleft' }).addTo(map);
+      };
+      addLayers();
+      document.addEventListener('errormii:languagechange', addLayers);
+    }
     setTimeout(() => { if (!loaded) map.getContainer().append(note); }, 7000);
   }
 
@@ -968,9 +985,9 @@ const NODES = [
       if (yearEl) {
         const year = el('div', 'modal-year');
         const yearLabel = document.createElement('span');
-        yearLabel.textContent = card.dataset.yearLabel || 'Year';
+        yearLabel.textContent = (card.dataset.yearLabelKey && t(card.dataset.yearLabelKey)) || card.dataset.yearLabel || t('modal.yearLabel.default') || 'Year';
         const yearValue = document.createElement('strong');
-        yearValue.textContent = card.dataset.year || yearEl.textContent;
+        yearValue.textContent = (card.dataset.yearKey && t(card.dataset.yearKey)) || card.dataset.year || yearEl.textContent;
         year.append(yearLabel, yearValue);
         let at = parts.findIndex(n => n.matches('h3')) + 1;
         if (parts[at] && parts[at].matches('.work-meta')) at++;
